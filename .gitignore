@@ -1,0 +1,40 @@
+# Visual Studio
+.vs/
+
+# Node / Vite
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+
+# Supabase CLI
+supabase/.branches/
+supabase/.temp/
+
+# Unlicensed lyrics used only for local tests (never commit)
+supabase/seed.local.sql
+web/src/demo/local/*
+!web/src/demo/local/README.md
+# Versioned on request; it must not receive unlicensed lyrics while the repository is public
+!web/src/demo/local/louca-de-saudade.chordpro
+
+# Python (melody pipeline)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+tools/melody-pipeline/work/
+tools/melody-pipeline/output/
+
+# Audio files used by the pipeline (never commit)
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+
+# OS
+Thumbs.db
+.DS_Store

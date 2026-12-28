@@ -1,0 +1,11 @@
+{title: Louca de Saudade}
+{artist: Jorge & Mateus}
+# Tom original (ex.: G, Bb, F#m). Se a cifra colada tiver a linha "Tom: X", ela já preenche o tom.
+{key: PREENCHER}
+# Link do vídeo no canal oficial de Jorge & Mateus no YouTube.
+{youtube: PREENCHER}
+{youtube_offset: 0}
+
+# Cole abaixo a cifra completa (letra e acordes), em ChordPro ou no formato acordes sobre a letra.
+# Apague esta linha de aviso depois de colar:
+{comment: Cifra ainda não colada. Veja web/src/demo/local/README.md.}

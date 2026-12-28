@@ -1,0 +1,11 @@
+{
+  "description": "Shared fixture: the TypeScript parser (web/src/domain/chordpro.ts) and the Python pipeline (tools/melody-pipeline) must produce the same content lines. Lyrics are whitespace-collapsed and trimmed.",
+  "source": "{title: Fixture}\n# ignored comment line\n{start_of_verse: Intro}\n[C]  [G]  [C]\n{end_of_verse}\n\n{sov: Parte 1}\n[C]Do do sol sol [F]la la [C]sol\nTexto sem acorde\n{eov}\n{comment: Repete duas vezes}\n{soc}\n[F]Fa fa [C]mi mi [G7/B]re re [C]do\n  [Am]   [D/F#]\n{eoc}\n",
+  "lines": [
+    { "index": 0, "kind": "chords", "lyrics": "", "chords": ["C", "G", "C"] },
+    { "index": 1, "kind": "lyrics", "lyrics": "Do do sol sol la la sol", "chords": ["C", "F", "C"] },
+    { "index": 2, "kind": "lyrics", "lyrics": "Texto sem acorde", "chords": [] },
+    { "index": 3, "kind": "lyrics", "lyrics": "Fa fa mi mi re re do", "chords": ["F", "C", "G7/B", "C"] },
+    { "index": 4, "kind": "chords", "lyrics": "", "chords": ["Am", "D/F#"] }
+  ]
+}

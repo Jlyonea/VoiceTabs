@@ -1,0 +1,53 @@
+{
+  "description": "Chords-above-lyrics conversion; shared by web/src/domain/chordsOverLyrics.test.ts and tools/melody-pipeline/tests/test_chords_over_lyrics.py.",
+  "cases": [
+    {
+      "name": "merges each chord line into the lyrics below, keeping the columns",
+      "input": "G        D/F#\nEu canto uma canção\n   Em   C\nDe amor",
+      "source": "[G]Eu canto [D/F#]uma canção\nDe [Em]amor [C]",
+      "detectedKey": null
+    },
+    {
+      "name": "keeps chord lines without lyrics below as chord-only lines",
+      "input": "[Intro] G  D  Em  C\n\nG   D (2x)\n",
+      "source": "{comment: Intro}\n[G]  [D]  [Em]  [C]\n\n[G]  [D]  (2x)\n",
+      "detectedKey": null
+    },
+    {
+      "name": "turns section labels into comments and drops tablature",
+      "input": "[Primeira Parte]\nC     G\nLetra aqui\n\n[Tab - Solo]\nE|-----3---|\nB|--1------|",
+      "source": "{comment: Primeira Parte}\n[C]Letra [G]aqui\n\n{comment: Tab - Solo}",
+      "detectedKey": null
+    },
+    {
+      "name": "reads the key from a \"Tom:\" line",
+      "input": "Tom: A# (forma dos acordes)\nA\nLetra",
+      "source": "[A]Letra",
+      "detectedKey": "Bb"
+    },
+    {
+      "name": "keeps the first valid key and leaves invalid key lines",
+      "input": "Tom: Gm\ntom: d\nTom: H\nAm\nLetra",
+      "source": "Tom: H\n[Am]Letra",
+      "detectedKey": "Gm"
+    },
+    {
+      "name": "accepts Windows line endings and tabs",
+      "input": "C\tG\r\nUm dois tres\r\n",
+      "source": "[C]Um do[G]is tres\n",
+      "detectedKey": null
+    },
+    {
+      "name": "does not merge a chord line into a chord line, directive or comment",
+      "input": "G\nD\n{comment: x}\nC\n# nota",
+      "source": "[G]\n[D]\n{comment: x}\n[C]\n# nota",
+      "detectedKey": null
+    },
+    {
+      "name": "leaves ChordPro untouched",
+      "input": "{title: X}\n{sov: Parte}\n[C]Do re [G]mi\n[Am]  [F]\n{eov}",
+      "source": "{title: X}\n{sov: Parte}\n[C]Do re [G]mi\n[Am]  [F]\n{eov}",
+      "detectedKey": null
+    }
+  ]
+}
